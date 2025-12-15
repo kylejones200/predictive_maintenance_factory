@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/kylejonespatricia/Desktop/predictive_maintenance/results/sweeps/fd003_sweep/mlruns/497729022259501128/206e766ce93e43658768bb517ea43b37/artifacts
+end_time: 1765806056665
+entry_point_name: ''
+experiment_id: '497729022259501128'
+lifecycle_stage: active
+run_id: 206e766ce93e43658768bb517ea43b37
+run_name: fd003_sweep
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765806051225
+status: 3
+tags: []
+user_id: kylejonespatricia

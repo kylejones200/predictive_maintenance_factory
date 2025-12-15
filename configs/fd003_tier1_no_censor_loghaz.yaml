@@ -1,0 +1,39 @@
+dataset:
+  name: cmapps
+  subset: FD003
+  data_dir: CMAPSS
+label:
+  time_col: time_to_event
+  event_col: event
+split:
+  path: splits/fd003_split_v1.json
+features:
+  tier: 1
+  scale: standard
+censor:
+  mode: none
+  level: null
+model:
+  name: loghaz
+  params:
+    num_durations: 50
+    hidden: 64
+    dropout: 0.1
+    lr: 0.001
+    batch_size: 256
+    epochs: 64
+train:
+  seed: 1337
+  epochs: 64
+  batch_size: 256
+  lr: 0.001
+eval:
+  time_grid:
+    start: 1
+    stop: 300
+    step: 5
+output:
+  results_dir: results
+  run_tag: fd003_tier1_loghaz
+
+

@@ -1,0 +1,1 @@
+{"c_index": 0.5, "censor_level": null, "censor_mode": "none", "config_hash": "f85665a9bee6", "feature_tier": 1, "ibs": 0.4565914924825816, "model_name": "coxph", "run_id": "911a26a4f3a64a9eae061015ba51ea60", "run_tag": "fd003_sweep", "runtime_sec": 3.8189470767974854, "seed": 0}

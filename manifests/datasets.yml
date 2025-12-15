@@ -1,0 +1,7 @@
+datasets:
+  north_dakota_prod:
+    version: 2025-12-13
+    uri: north_dakota_prod/version=2025-12-13
+    format: parquet
+    partition: [state, county, year, month]
+    sha256_manifest: artifacts/fingerprints/north_dakota_prod_2025-12-13.sha256

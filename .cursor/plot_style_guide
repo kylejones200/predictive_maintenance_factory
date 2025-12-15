@@ -1,0 +1,21 @@
+Minimalist Tufte-Style Plotting Guidelines
+
+Always:
+- Use pure matplotlib (no seaborn) with a white or very light background.
+- Use a restrained palette: dark gray or black for primary data, medium gray for secondary elements, and a single red accent for emphasis.
+- Remove chartjunk: no 3D, no shadows, no gradients, no decorative textures.
+- Remove the top and right spines; keep left/bottom spines thin and light.
+- Use at most y-axis gridlines, very light and thin; no x-axis grid unless essential.
+- Use 2–3 colors per figure at most, with consistent meaning across all plots in a project.
+- avoid labeling axes. Instead, use  descriptive title so it is clear what the plot shows, and add a legend only when direct labels are not practical.
+- Prefer direct labeling on or next to lines/bars/points instead of complex legends when feasible.
+- Use consistent typography: a clean sans-serif font, modest font sizes, and no bold/italics except for true emphasis.
+- Save figures at 300 DPI with tight bounding boxes and a white background (e.g., `dpi=300, bbox_inches="tight", facecolor="white"`).
+
+Never:
+- Never use seaborn or other high-level styling libraries; rely on matplotlib primitives.
+- Never add unnecessary gridlines, borders, background colors, or chart decoration.
+- Never use more than one strong accent color in a single figure.
+- Never distort axes or scales to exaggerate effects; bar charts should start y-axis at zero.
+
+

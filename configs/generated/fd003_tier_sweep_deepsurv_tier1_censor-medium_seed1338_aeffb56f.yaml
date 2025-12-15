@@ -1,0 +1,61 @@
+meta:
+  experiment: fd003_tier_sweep
+  config_version: 1
+  config_hash: null
+  created_utc: null
+provenance:
+  git_commit: null
+  git_dirty: null
+  data_fingerprint: null
+  split_fingerprint: null
+dataset:
+  name: cmapps
+  subset: FD003
+  data_dir: CMAPSS
+label:
+  time_col: time_to_event
+  event_col: event
+split:
+  path: splits/fd003_split_v1.json
+  id: fd003_split_v1
+  hash: null
+features:
+  tier: 1
+  scale: standard
+  cols: null
+censor:
+  mode: truncate
+  level: medium
+  policy: null
+  fraction: null
+  random_seed: null
+model:
+  name: deepsurv
+  params:
+    hidden: 128
+    dropout: 0.3
+    lr: 0.0003
+    batch_size: 256
+    epochs: 64
+train:
+  seed: 1338
+  epochs: 64
+  batch_size: 256
+  lr: 0.001
+eval:
+  time_grid:
+    start: 1
+    stop: 300
+    step: 5
+  metrics:
+  - c_index
+  - ibs
+mlflow:
+  experiment: pdm_fd003
+  tags:
+    task: survival
+    dataset: FD003
+    feature_tier: '1'
+output:
+  results_dir: results
+  run_tag: fd003_tier1_deepsurv

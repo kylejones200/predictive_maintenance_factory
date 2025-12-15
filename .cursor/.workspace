@@ -1,0 +1,71 @@
+{
+  "folders": [
+    {
+      "path": "."
+    },
+    {
+      "path": "manuscript"
+    },
+    {
+      "path": "sources"
+    },
+    {
+      "path": "code"
+    },
+    {
+      "path": "logs"
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "venv/bin/python",
+    "python.analysis.typeCheckingMode": "basic",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.mypy_cache": true,
+      "**/.pytest_cache": true
+    },
+    "search.exclude": {
+      "**/__pycache__": true,
+      "**/.git": true,
+      "manuscript/outputs": true
+    },
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.latex.outDir": "manuscript/outputs",
+    "latex-workshop.latex.autoBuild.run": "onSave"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-toolsai.jupyter",
+      "eamodio.gitlens",
+      "esbenp.prettier-vscode"
+    ]
+  },
+  "launch": {
+    "configurations": [
+      {
+        "name": "Run structure check",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/manuscript/checks/check_structure.py",
+        "console": "integratedTerminal"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Check manuscript structure",
+        "type": "shell",
+        "command": "python manuscript/checks/check_structure.py",
+        "group": "build",
+        "problemMatcher": []
+      }
+    ]
+  }
+}

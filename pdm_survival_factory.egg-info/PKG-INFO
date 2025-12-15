@@ -1,0 +1,32 @@
+Metadata-Version: 2.4
+Name: pdm-survival-factory
+Version: 0.1.0
+Summary: Repeatable survival analysis experiment harness for CMAPSS predictive maintenance
+Requires-Python: >=3.10
+License-File: LICENSE
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: pyyaml
+Requires-Dist: pyarrow
+Requires-Dist: joblib
+Requires-Dist: mlflow
+Requires-Dist: scikit-learn
+Requires-Dist: matplotlib
+Provides-Extra: coxph
+Requires-Dist: lifelines; extra == "coxph"
+Provides-Extra: pycox
+Requires-Dist: torch; extra == "pycox"
+Requires-Dist: pycox; extra == "pycox"
+Requires-Dist: torchtuples; extra == "pycox"
+Provides-Extra: ordinal
+Requires-Dist: lightgbm; extra == "ordinal"
+Requires-Dist: mord; extra == "ordinal"
+Provides-Extra: sequence
+Requires-Dist: tensorflow; extra == "sequence"
+Requires-Dist: coral-pytorch; extra == "sequence"
+Provides-Extra: docs
+Requires-Dist: sphinx; extra == "docs"
+Requires-Dist: furo; extra == "docs"
+Requires-Dist: myst-parser; extra == "docs"
+Requires-Dist: sphinx-autodoc-typehints; extra == "docs"
+Dynamic: license-file

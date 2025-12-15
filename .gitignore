@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+
+# OS files
+.DS_Store
+
+# Editor directories
+.vscode/
+.idea/
+
+# LaTeX build outputs
+manuscript/outputs/
+*.aux
+*.log
+*.out
+*.toc
+
+# Python tooling caches
+.mypy_cache/
+.pytest_cache/
+
+# Logs
+logs/*.log
+
+
+# Local data
+CMAPSS/
+
+# Local experiment artifacts (MLflow store)
+results/mlruns/
+
+# Archived research sources (not part of core library)
+archive/
+manuscript/
+

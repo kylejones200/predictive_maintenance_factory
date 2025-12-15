@@ -1,0 +1,1 @@
+{"c_index": 0.6437195320080005, "censor_level": null, "censor_mode": "none", "config_hash": "11a055047b2f", "feature_tier": 1, "ibs": 0.4565914924825816, "model_name": "deepsurv", "run_id": "af1ef0e3fc004e9496870d27f290e45c", "run_tag": "fd003_sweep", "runtime_sec": 6.035100221633911, "seed": 0}

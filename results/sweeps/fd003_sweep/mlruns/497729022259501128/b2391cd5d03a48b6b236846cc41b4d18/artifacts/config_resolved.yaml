@@ -1,0 +1,43 @@
+censor:
+  fraction: null
+  level: null
+  mode: none
+  policy: null
+  random_seed: null
+dataset:
+  data_dir: CMAPSS
+  name: cmapps
+  subset: FD003
+eval:
+  time_grid:
+    start: 1
+    step: 5
+    stop: 300
+features:
+  scale: standard
+  tier: 2
+label:
+  event_col: event
+  time_col: time_to_event
+meta:
+  config_hash: 7b3aa0ec5dd6
+mlflow:
+  experiment: pdm_fd003_local
+model:
+  name: deepsurv
+  params:
+    batch_size: 256
+    dropout: 0.0
+    epochs: 64
+    hidden: 128
+    lr: 0.001
+    num_durations: 50
+output:
+  run_tag: fd003_sweep
+split:
+  path: splits/fd003_split_v1.json
+train:
+  batch_size: 256
+  epochs: 64
+  lr: 0.0005
+  seed: 1

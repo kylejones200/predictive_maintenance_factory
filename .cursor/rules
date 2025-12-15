@@ -1,0 +1,14 @@
+Use this project as a template for Information Systems style research papers.
+
+- Do not make up data or experimental results; work only with the content provided
+  in `sources/merged_sources.md` and any real datasets described in `data/`.
+- Treat `paper.prompt` at the project root as the main entrypoint when working with Cursor.
+- Follow the detailed writing and code-extraction instructions in
+  `manuscript/prompts/paper.prompt` and `manuscript/prompts/writing.prompt`.
+- Use `sources/merged_sources.md` as the primary textual input.
+- Write LaTeX output only to `manuscript/outputs/`.
+- Write Python code only into files under `code/`, using the existing filenames.
+- Put all scratch notes and intermediate drafts into `logs/cursor/cursor_updates.md`.
+- Do not place scratch content into `manuscript/outputs/` or `sources/`.
+- Do not use seaborn; prefer matplotlib (or plain Matplotlib APIs) for all plots.
+- For plotting style and color choices, follow `.cursor/plot_style_guide`.
