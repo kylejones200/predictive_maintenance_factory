@@ -1,0 +1,6 @@
+artifact_location: file:///Users/kylejonespatricia/Desktop/predictive_maintenance/results/sweeps/fd003_ordinal_sweep/mlruns/943657932064964995
+creation_time: 1765819912229
+experiment_id: '943657932064964995'
+last_update_time: 1765819912229
+lifecycle_stage: active
+name: pdm_fd003_ordinal

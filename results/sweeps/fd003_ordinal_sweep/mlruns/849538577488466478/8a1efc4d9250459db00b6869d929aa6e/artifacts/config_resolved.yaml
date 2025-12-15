@@ -1,0 +1,18 @@
+dataset:
+  data_dir: CMAPSS
+  name: cmapps
+  subset: FD003
+features:
+  sensors: null
+meta:
+  config_hash: 17f035f28f45
+mlflow:
+  experiment: pdm_fd003_ordinal
+model:
+  name: ordinal_ensemble
+output:
+  run_tag: fd003_ordinal_sweep
+train:
+  seed: 2
+  shuffle: false
+  test_size: 0.2
