@@ -1,112 +1,53 @@
-# Predictive Maintenance Survival Factory (CMAPSS Turbofan)
+## Predictive Maintenance Survival Factory (CMAPSS Turbofan)
 
-This repo is an end‑to‑end playground for predictive maintenance on NASA’s CMAPSS
-turbofan engines. It combines three layers:
+A small, reproducible harness for survival and health‑state modeling on NASA turbofan engines.
 
-- **Survival analysis factory** for engine‑level time‑to‑failure modeling.
-- **Ordinal and sequence models** for health state (Healthy / Warning / Distress).
-- **Research manuscript** tying the experiments together.
+## What this is
 
-The goal is to make it easy to:
+This project is for people who want to run serious predictive‑maintenance experiments without building the whole stack from scratch. It gives you a ready‑made pipeline for modeling turbofan engine degradation using survival analysis, ordinal health states, and sequence models. You focus on questions and configs, not wiring.
 
-- Reproduce survival experiments with a single YAML config per run.
-- Sweep hyperparameters and model families in parallel on a laptop.
-- Compare survival, health‑state, and sequence models side‑by‑side.
+Under the hood it handles data loading for the CMAPSS turbofan dataset, feature tiers, censoring policies, and common survival metrics. You describe a run with a small YAML file, and the factory trains the model, evaluates it, and drops a tidy row into a results table. A separate layer of helper code lets you explore ordered health states and sequence‑based distress detection using the same data.
 
-## What you can do with this repo
+If you are writing a paper, building a demo, or exploring maintenance policies, this repo is meant to be the “one folder” you can point at CMAPSS and keep reusing across ideas.
 
-- **Run calibrated survival models on CMAPSS FD003**
-  - Baselines: `lifelines` CoxPH, `pycox` LogisticHazard and DeepSurv‑style CoxPH.
-  - Metrics: concordance index (discrimination), integrated Brier score (calibration).
-  - Censoring and feature tiers are explicit and reproducible.
+## Highlights
 
-- **Explore health‑state models**
-  - Map RUL into ordered health states (Healthy / Warning / Distress).
-  - Train ordinal ensembles (mord + LightGBM) and sequence models (RF, LSTM) on CMAPSS.
-  - Visualize stability and runtime across feature tiers.
-
-- **Generate plots and a paper‑ready narrative**
-  - Minimal, Tufte‑style plots for survival stability and runtime.
-  - LaTeX manuscript that tells the full story using only documented results.
+You get a reproducible survival experiment factory for CMAPSS FD003, plus companion examples for health‑state ensembles and sequence models, all geared toward comparing different modeling ideas on the same dataset with the same splits, metrics, and result tables.
 
 ## Quick start
 
-Clone the repo and create a virtual environment:
-
 ```bash
-cd predictive_maintenance
-python -m venv .venv
-source .venv/bin/activate
-pip install -e ".[coxph,pycox,ordinal,sequence,docs]"
+pip install "git+https://github.com/kylejones200/predictive_maintenance_factory.git#egg=pdm-survival-factory[coxph,pycox,ordinal]"
 ```
 
-Place the NASA CMAPSS dataset under `CMAPSS/` (train/test/RUL files for FD003).
+```python
+import pandas as pd
 
-### Run a single survival experiment
+df = pd.read_parquet("results/results.parquet")
+print(df[["model_name", "feature_tier", "c_index", "ibs"]].head())
+```
 
 ```bash
 python -m pdm_survival_factory.cli run --config configs/fd003_tier1_no_censor_deepsurv.yaml
 ```
 
-This trains a DeepSurv‑style CoxPH model on FD003 with Tier‑1 features and no
-synthetic censoring, then writes metrics and a row to `results/results.parquet`.
+## Examples
 
-### Run a sweep
+For an end‑to‑end survival sweep on FD003, see [`configs/fd003_sweep.yaml`](configs/fd003_sweep.yaml) together with [`scripts/run_sweep.py`](scripts/run_sweep.py).  
+For a simple ordinal health‑state ensemble on FD003, see [`code/ordinal_models.py`](code/ordinal_models.py).
 
-```bash
-python scripts/run_sweep.py configs/fd003_sweep.yaml
-```
+## Project status
 
-This:
+This is a research‑grade project that has been exercised on the CMAPSS FD003 dataset and used to support a manuscript, but it is not a polished general‑purpose library. The core survival and ordinal paths are stable; sequence models and additional datasets may evolve as new ideas are tried.
 
-- Expands one sweep config into many point configs (model family × tier × seed × hparams).
-- Runs them in parallel with `joblib`.
-- Logs each run to MLflow and to `results/sweeps/fd003_sweep/results.parquet`.
+## Roadmap
 
-### Plot stability and runtime
+The next step is to add richer health‑state policies on top of the survival and ordinal outputs. After that, the focus will shift to comparing costs and lead times across models. Longer term, the factory may be extended to additional datasets beyond CMAPSS.
 
-After a sweep:
+## Contributing
 
-```bash
-python code/plot_runtime.py
-python code/plot_stability.py
-```
+Contributions are welcome in the form of ideas, issues, or small pull requests that add experiments or improve clarity; please open an issue first to discuss what you have in mind.
 
-These generate minimalist figures under `figures/` showing:
+## License
 
-- Runtime vs feature tier per model.
-- C‑index and IBS stability across tiers and model families.
-
-### Health‑state and sequence models
-
-To run the simple FD003 ordinal ensemble (mord + LightGBM):
-
-```bash
-python -c "from code.ordinal_models import run_fd003_ordinal_ensemble; print(run_fd003_ordinal_ensemble('CMAPSS'))"
-```
-
-To run the RF/LSTM distress experiments (requires TensorFlow):
-
-```bash
-python -c "from code.distress_sequence_models import load_fd001, run_lstm_experiment; df = load_fd001('CMAPSS'); print(run_lstm_experiment(df, ['sensor_9','sensor_14','sensor_4']))"
-```
-
-## Documentation and paper
-
-- **HTML docs** (Sphinx):
-
-  ```bash
-  make docs
-  ```
-
-  Then open `docs/_build/html/index.html` in a browser.
-
-- **Manuscript**:
-
-  The LaTeX paper lives under `manuscript/` and can be built with your usual
-  LaTeX toolchain. Structural checks are in `manuscript/checks/`.
-
-## License and contact
-
-Licensed under MIT.  
-Author: Kyle T. Jones (`kyletjones@gmail.com`).
+MIT, see [LICENSE](LICENSE).

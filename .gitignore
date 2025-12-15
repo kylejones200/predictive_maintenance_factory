@@ -38,4 +38,5 @@ results/mlruns/
 # Archived research sources (not part of core library)
 archive/
 manuscript/
-
+.cursor/
+logs/

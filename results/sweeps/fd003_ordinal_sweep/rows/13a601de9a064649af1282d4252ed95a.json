@@ -1,0 +1,1 @@
+{"accuracy": 0.9470064724919094, "config_hash": "17f035f28f45", "mae": 0.05299352750809062, "model_name": "ordinal_ensemble", "run_id": "8a1efc4d9250459db00b6869d929aa6e", "run_tag": "fd003_ordinal_sweep", "runtime_sec": 1.0180108547210693, "seed": 2}
