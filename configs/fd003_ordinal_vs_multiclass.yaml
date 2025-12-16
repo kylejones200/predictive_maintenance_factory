@@ -1,0 +1,28 @@
+base:
+  dataset:
+    name: cmapps
+    subset: FD003
+    data_dir: CMAPSS
+  features:
+    sensors: null        # use default sensor list
+  labels:
+    policy: default
+  model:
+    name: ordinal_ensemble
+    params:
+      num_boost_round: 100
+      learning_rate: 0.1
+  train:
+    test_size: 0.2
+    shuffle: false
+    seed: 0
+  mlflow:
+    experiment: pdm_fd003_ordinal_vs_multiclass
+  output:
+    run_tag: fd003_ordinal_vs_multiclass
+
+grid:
+  model.name: [ordinal_ensemble, multiclass_rf]
+  train.seed: [0, 1, 2, 3, 4]
+
+

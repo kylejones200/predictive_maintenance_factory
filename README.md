@@ -38,7 +38,7 @@ For a simple ordinal health‑state ensemble on FD003, see [`code/ordinal_models
 
 ## Project status
 
-This is a research‑grade project that has been exercised on the CMAPSS FD003 dataset and used to support a manuscript, but it is not a polished general‑purpose library. The core survival and ordinal paths are stable; sequence models and additional datasets may evolve as new ideas are tried.
+This is a research project that has been exercised on the CMAPSS FD003 dataset and used to support a manuscript, but it is not a polished general‑purpose library. The core survival and ordinal paths are stable; sequence models and additional datasets may evolve as new ideas are tried.
 
 ## Roadmap
 

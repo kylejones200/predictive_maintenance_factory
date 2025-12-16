@@ -7,6 +7,9 @@ base:
     sensors: null        # use default sensor list
   model:
     name: ordinal_ensemble
+    params:
+      num_boost_round: 100
+      learning_rate: 0.1
   train:
     test_size: 0.2
     shuffle: false
@@ -18,5 +21,12 @@ base:
 
 grid:
   train.seed: [0, 1, 2, 3, 4]
+  train.test_size: [0.2, 0.3]
+  train.shuffle: [false, true]
+  features.sensors:
+    - null
+    - [sensor_9, sensor_14, sensor_4, sensor_3, sensor_17, sensor_2]
+  model.params.num_boost_round: [50, 100]
+  model.params.learning_rate: [0.05, 0.1]
 
 

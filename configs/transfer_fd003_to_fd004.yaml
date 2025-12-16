@@ -1,0 +1,30 @@
+base:
+  dataset:
+    name: cmapps
+    train_subset: FD003
+    eval_subset: FD004
+    data_dir: CMAPSS
+  features:
+    sensors: null
+  labels:
+    policy: default
+  train:
+    seed: 42
+    test_size: 0.0
+    shuffle: false
+  model:
+    name: ordinal_ensemble
+    params:
+      num_boost_round: 100
+      learning_rate: 0.1
+  censor:
+    mode: null
+  mlflow:
+    experiment: pdm_ordinal_transfer
+  output:
+    results_dir: results
+
+grid:
+  train.seed: [42, 1337, 9999]
+  model.name: [ordinal_ensemble, multiclass_rf]
+

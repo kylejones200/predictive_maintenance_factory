@@ -28,6 +28,8 @@ manuscript/outputs/
 # Logs
 logs/*.log
 
+# Data files
+*.parquet
 
 # Local data
 CMAPSS/
@@ -40,3 +42,5 @@ archive/
 manuscript/
 .cursor/
 logs/
+results/
+paper/

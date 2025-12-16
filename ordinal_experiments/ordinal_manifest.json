@@ -1,0 +1,32 @@
+{
+  "created_utc": "2025-12-15T19:49:14.796321+00:00",
+  "dataset": {
+    "data_dir": "CMAPSS",
+    "files": {
+      "CMAPSS/train_FD001.txt": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+      "CMAPSS/train_FD002.txt": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+      "CMAPSS/train_FD003.txt": "2abbe9968cc5e8eb091980f51b20f62bb4127336d3482cb52071d53bf23329e2",
+      "CMAPSS/train_FD004.txt": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218"
+    },
+    "name": "cmapps",
+    "subset": "FD001-4"
+  },
+  "experiments": {
+    "fd003_ordinal_hparam": {
+      "config": "configs/fd003_ordinal_sweep.yaml",
+      "config_hash": "5edc5c954906",
+      "results": "ordinal_experiments/fd003_ordinal_hparam_results.parquet"
+    },
+    "fd003_ordinal_policy": {
+      "config": "configs/fd003_ordinal_policy_sweep.yaml",
+      "config_hash": "5a119bf8da60",
+      "results": "ordinal_experiments/fd003_ordinal_policy_results.parquet"
+    },
+    "fd_all_ordinal": {
+      "config": "configs/fd_all_ordinal_sweep.yaml",
+      "config_hash": "821085fed22c",
+      "results": "ordinal_experiments/fd_all_ordinal_results.parquet"
+    }
+  },
+  "git_sha": "f8e3f2f3b3d30f18514050db1a91d9d79ccf94eb"
+}

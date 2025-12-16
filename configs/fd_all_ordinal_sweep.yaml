@@ -1,0 +1,28 @@
+base:
+  dataset:
+    name: cmapps
+    subset: FD001
+    data_dir: CMAPSS
+  features:
+    sensors: null        # use default sensor list
+  labels:
+    policy: default
+  model:
+    name: ordinal_ensemble
+    params:
+      num_boost_round: 100
+      learning_rate: 0.1
+  train:
+    test_size: 0.2
+    shuffle: false
+    seed: 0
+  mlflow:
+    experiment: pdm_fd_all_ordinal
+  output:
+    run_tag: fd_all_ordinal_sweep
+
+grid:
+  dataset.subset: [FD001, FD002, FD003, FD004]
+  train.seed: [0, 1, 2, 3, 4]
+
+

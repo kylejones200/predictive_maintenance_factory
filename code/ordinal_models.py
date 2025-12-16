@@ -1,6 +1,6 @@
 
 """
-High-level wrapper to train and evaluate an ordinal ensemble on FD003-style data.
+High-level wrappers to train and evaluate ordinal ensembles on CMAPSS datasets.
 
 This ties together:
 - feature engineering (`code.feature_engineering`)
@@ -13,7 +13,7 @@ and mirrors the averaging-ensemble pattern from the turbofan hybrid/ensemble art
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, Iterable, List, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -28,29 +28,57 @@ from code.model_training import OrdinalModels, train_ordinal_ensemble
 from code.evaluation import evaluate_ordinal_predictions
 
 
-def load_fd003_ordinal(
+def load_fd_ordinal(
+    subset: str,
     data_dir: Path | str = "CMAPSS",
     sensors: Iterable[str] | None = None,
+    bins: Optional[Tuple[int, int, int, int]] = None,
+    label_values: Optional[Tuple[int, int, int]] = None,
 ) -> Tuple[pd.DataFrame, List[str]]:
     """
-    Load FD003 training data and construct basic ordinal health labels.
+    Load a CMAPSS FD00X training set and construct ordinal health labels.
 
-    This is intentionally minimal and mirrors the examples:
-      - load `train_FD003.txt`
-      - compute RUL
-      - label health states
-      - scale sensors to [0, 1]
+    Args:
+        subset: One of "FD001", "FD002", "FD003", "FD004".
+        data_dir: Directory containing CMAPSS train files.
+        sensors: Optional list of sensor columns to keep; defaults to all.
+        bins: Optional RUL bin edges for health states.
+        label_values: Optional numeric labels for the bins.
     """
+    subset = subset.upper()
+    if not subset.startswith("FD00"):
+        raise ValueError(f"Unexpected subset name {subset!r}; expected like 'FD003'.")
+
     data_dir = Path(data_dir)
+    train_path = data_dir / f"train_{subset}.txt"
+
     cols = ["unit", "cycle"] + [f"op_setting_{i}" for i in range(1, 3 + 1)] + default_sensor_cols()
-    df = pd.read_csv(data_dir / "train_FD003.txt", sep=r"\s+", header=None, names=cols)
+    df = pd.read_csv(train_path, sep=r"\s+", header=None, names=cols)
 
     df = compute_rul(df, unit_col="unit", cycle_col="cycle")
-    df = label_health_state(df, rul_col="RUL")
+
+    # Default policy: [-1, 10, 30, inf] -> [2, 1, 0] (Distress, Warning, Healthy)
+    if bins is None:
+        bins = (-1, 10, 30, 10_000)
+    if label_values is None:
+        label_values = (2, 1, 0)
+    df = label_health_state(df, rul_col="RUL", bins=bins, labels=label_values)
 
     sensor_cols = list(sensors) if sensors is not None else default_sensor_cols()
     df, _ = scale_sensors_minmax(df, sensor_cols)
     return df, sensor_cols
+
+
+def load_fd003_ordinal(
+    data_dir: Path | str = "CMAPSS",
+    sensors: Iterable[str] | None = None,
+    bins: Optional[Tuple[int, int, int, int]] = None,
+    label_values: Optional[Tuple[int, int, int]] = None,
+) -> Tuple[pd.DataFrame, List[str]]:
+    """
+    Backwards-compatible shim that calls `load_fd_ordinal('FD003', ...)`.
+    """
+    return load_fd_ordinal("FD003", data_dir=data_dir, sensors=sensors, bins=bins, label_values=label_values)
 
 
 def run_fd003_ordinal_ensemble(
@@ -81,6 +109,6 @@ def run_fd003_ordinal_ensemble(
     return metrics
 
 
-__all__ = ["load_fd003_ordinal", "run_fd003_ordinal_ensemble", "OrdinalModels"]
+__all__ = ["load_fd_ordinal", "load_fd003_ordinal", "run_fd003_ordinal_ensemble", "OrdinalModels"]
 
 

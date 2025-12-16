@@ -10,7 +10,7 @@ wrapping mord's LogisticIT and LightGBM into reusable utilities.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -50,7 +50,13 @@ class OrdinalModels:
 
     def predict_gbm(self, X: pd.DataFrame) -> np.ndarray:
         raw = self.gbm.predict(X)
-        return np.round(raw).clip(0, self.n_classes - 1).astype(int)
+        # Handle both regression output (1D) and multiclass probabilities (2D)
+        if raw.ndim == 2:
+            # Multiclass: take argmax
+            return np.argmax(raw, axis=1).astype(int)
+        else:
+            # Regression: round and clip
+            return np.round(raw).clip(0, self.n_classes - 1).astype(int)
 
     def predict_avg(self, X: pd.DataFrame) -> np.ndarray:
         a = self.predict_logit(X)
@@ -65,12 +71,17 @@ def train_ordinal_ensemble(
     test_size: float = 0.2,
     shuffle: bool = False,
     random_state: int = 42,
+    gbm_params: Optional[Dict[str, Any]] = None,
+    num_boost_round: int = 100,
 ) -> Tuple[OrdinalModels, Dict[str, Any]]:
     """
     Train the simple averaging ensemble from the turbofan article:
       - mord.LogisticIT
       - LightGBM (L1 regression, rounded to class labels)
-    Returns the fitted models and train/test splits for downstream evaluation.
+
+    You can override LightGBM hyperparameters via `gbm_params`, and optionally
+    set `num_boost_round`. If `gbm_params` contains a `num_boost_round` key, it
+    takes precedence over the `num_boost_round` argument.
     """
     m = _require_mord()
     lgb = _require_lightgbm()
@@ -85,8 +96,15 @@ def train_ordinal_ensemble(
 
     # Gradient boosting regression
     train_data = lgb.Dataset(X_train, label=y_train)
-    params = {"objective": "regression_l1", "verbosity": -1}
-    model_gbm = lgb.train(params, train_data, num_boost_round=100)
+
+    base_params: Dict[str, Any] = {"objective": "regression_l1", "verbosity": -1}
+    if gbm_params is not None:
+        params = {**base_params, **gbm_params}
+    else:
+        params = base_params
+
+    num_rounds = int(params.pop("num_boost_round", num_boost_round))
+    model_gbm = lgb.train(params, train_data, num_boost_round=num_rounds)
 
     models = OrdinalModels(logit=model_logit, gbm=model_gbm, n_classes=int(y.max()) + 1)
 

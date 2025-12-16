@@ -1,0 +1,48 @@
+{
+  "timestamp_utc": "2025-12-15T20:45:12.520614+00:00",
+  "git_sha": "transfer_and_censoring_experiments",
+  "dataset": {
+    "train_FD001.txt": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+    "train_FD002.txt": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+    "train_FD003.txt": "2abbe9968cc5e8eb091980f51b20f62bb4127336d3482cb52071d53bf23329e2",
+    "train_FD004.txt": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218"
+  },
+  "experiments": [
+    {
+      "name": "transfer_fd001_to_fd003",
+      "config": "configs/transfer_fd001_to_fd003.yaml",
+      "config_hash": "2cac2a34e3df",
+      "results": "ordinal_experiments/transfer_fd001_to_fd003_results.parquet"
+    },
+    {
+      "name": "transfer_fd003_to_fd001",
+      "config": "configs/transfer_fd003_to_fd001.yaml",
+      "config_hash": "61bb33f48c1a",
+      "results": "ordinal_experiments/transfer_fd003_to_fd001_results.parquet"
+    },
+    {
+      "name": "transfer_fd003_to_fd002",
+      "config": "configs/transfer_fd003_to_fd002.yaml",
+      "config_hash": "da86bb9f6a4f",
+      "results": "ordinal_experiments/transfer_fd003_to_fd002_results.parquet"
+    },
+    {
+      "name": "transfer_fd003_to_fd004",
+      "config": "configs/transfer_fd003_to_fd004.yaml",
+      "config_hash": "cff04652233f",
+      "results": "ordinal_experiments/transfer_fd003_to_fd004_results.parquet"
+    },
+    {
+      "name": "censor_fd003_early",
+      "config": "configs/censor_fd003_early.yaml",
+      "config_hash": "f5e607563807",
+      "results": "ordinal_experiments/censor_fd003_early_results.parquet"
+    },
+    {
+      "name": "censor_fd003_late",
+      "config": "configs/censor_fd003_late.yaml",
+      "config_hash": "1d883721a3ea",
+      "results": "ordinal_experiments/censor_fd003_late_results.parquet"
+    }
+  ]
+}

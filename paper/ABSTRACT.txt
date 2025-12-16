@@ -1,0 +1,9 @@
+ABSTRACT
+========
+
+Health state classification discretizes continuous Remaining Useful Life (RUL) into interpretable categories (Healthy, Warning, Distress) for condition-based maintenance decisions. We compare ordinal regression ensembles against multiclass Random Forest on NASA's CMAPSS turbofan benchmark across three robustness dimensions: in-domain accuracy, cross-dataset transfer, and censoring stress. Using 690 experiments on four CMAPSS subsets, we show that multiclass Random Forest matches or exceeds ordinal performance (95.3% vs 94.7% in-domain), maintains better cross-domain robustness (73% vs 63% accuracy on friendly transfers), and degrades more gracefully under hostile transfers (50% vs 49% on FD003→FD002/FD004). Censoring experiments reveal that early-life cycles (RUL > 50) provide critical degradation context, while late-life cycles (RUL < 20) add minimal predictive value. These results show that operating condition diversity and monitoring completeness dominate model performance, while ordinal constraints provide no robustness advantage under domain shift.
+
+
+WORD COUNT: 150 words
+CHARACTER COUNT: 1,028 characters (with spaces)
+
